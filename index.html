@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Soul Service</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0a0f18; --text:#e8f1ff; --muted:#9bb0c9;
+      --panel:#0e1524; --card:#111a2b; --mini:#0c1422; --border:#1b2b46;
+      --cyan:#00eaff; --glowC:rgba(0,234,255,.28); --glowSoft:rgba(0,234,255,.16);
+    }
+    *{box-sizing:border-box}
+    html,body{
+      margin:0; padding:0; min-height:100%;
+      background: radial-gradient(1200px 600px at 20% -10%, #0d1330 0%, #0a0f18 50%, #070a12 100%);
+      color:var(--text);
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    }
+    .container{ max-width:980px; margin:0 auto; padding:18px; }
+
+    /* Header */
+    .header{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; }
+    .brand{ display:flex; align-items:center; gap:12px; }
+    .brand-icon{
+      width:42px; height:42px; border-radius:12px;
+      background:
+        radial-gradient(60% 60% at 40% 30%, var(--cyan) 0%, transparent 60%),
+        linear-gradient(145deg,#09101b,#16233f 60%,#0b1226);
+      box-shadow: 0 0 18px var(--glowC);
+    }
+    .title{
+      font-size:1.7rem; font-weight:700; letter-spacing:.4px;
+      text-shadow: 0 0 12px var(--glowSoft);
+    }
+    .actions{ display:flex; gap:10px; }
+    .btn{
+      cursor:pointer; padding:10px 14px; border-radius:12px; font-weight:600;
+      border:1px solid rgba(255,255,255,.08);
+      background: linear-gradient(180deg,#121a2b 0%,#0e1524 100%);
+      color:var(--text);
+      transition: transform .08s ease, box-shadow .2s ease, border-color .2s ease, filter .2s ease;
+    }
+    .btn:hover{ transform:translateY(-1px); filter:brightness(1.06); border-color:rgba(0,234,255,.45); }
+    .btn-primary{
+      border:1px solid rgba(0,234,255,.65);
+      background: linear-gradient(180deg, rgba(0,234,255,.20) 0%, rgba(0,234,255,.08) 100%);
+      box-shadow: 0 0 14px var(--glowC), inset 0 0 14px rgba(0,234,255,.16);
+      color:#041118;
+    }
+
+    /* Status bar */
+    .bar{
+      display:grid; grid-template-columns:1fr auto auto; gap:10px; align-items:center; margin:14px 0;
+    }
+    .tag{
+      font-size:.86rem; padding:6px 10px; border-radius:999px;
+      border:1px solid rgba(255,255,255,.1);
+      background: linear-gradient(180deg,#121a2b 0%,#0e1524 100%);
+      color:var(--muted);
+      box-shadow: 0 0 10px rgba(255,255,255,.04);
+    }
+
+    /* Grid of signal cards */
+    .grid{
+      display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:14px; margin:16px 0 18px;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(17,26,43,.92), rgba(12,18,34,.92));
+      border:1px solid rgba(255,255,255,.06);
+      border-radius:16px; padding:14px; position:relative; overflow:hidden;
+      box-shadow: 0 0 22px rgba(0,234,255,.10);
+    }
+    .card::before{
+      content:""; position:absolute; inset:-1px; border-radius:16px; pointer-events:none;
+      background:
+        radial-gradient(280px 120px at 90% 0%, rgba(0,234,255,.18) 0%, rgba(0,0,0,0) 65%),
+        radial-gradient(240px 120px at 10% 100%, rgba(0,234,255,.12) 0%, rgba(0,0,0,0) 55%);
+      mix-blend-mode:screen;
+    }
+
+    /* Inner compact mini box (Pasindu-style) */
+    .mini{
+      display:grid; grid-template-columns:1fr auto; gap:12px; align-items:center;
+      background: linear-gradient(180deg, var(--mini) 0%, #0a1120 100%);
+      border:1px solid var(--border);
+      border-radius:12px; padding:12px;
+      box-shadow: inset 0 0 18px rgba(0,234,255,.10), 0 0 14px rgba(0,234,255,.08);
+    }
+    .left{ display:flex; flex-direction:column; gap:6px; }
+    .label{
+      font-size:.78rem; color:var(--muted); text-transform:uppercase; letter-spacing:.8px;
+    }
+    .value{
+      font-size:1.95rem; font-weight:700; color:var(--cyan);
+      text-shadow: 0 0 14px var(--glowSoft); font-variant-numeric: tabular-nums;
+    }
+    .right{ display:flex; align-items:center; }
+    .chip{
+      display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px;
+      background: #0c1626; border:1px solid rgba(0,234,255,.26);
+      color:#cfe3ff; font-weight:600; font-size:.95rem;
+      box-shadow: inset 0 0 12px rgba(0,234,255,.10), 0 0 10px rgba(0,234,255,.10);
+    }
+
+    /* Controls */
+    .controls{ display:flex; gap:10px; margin-top:8px; }
+    .grow{ flex:1 1 auto; }
+
+    /* Footer */
+    .footer{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      margin-top:12px; padding-top:12px; border-top:1px solid rgba(255,255,255,.10);
+    }
+    .socials{ display:flex; gap:10px; }
+    .icon{
+      width:36px; height:36px; border-radius:10px; display:grid; place-items:center;
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.12); color:var(--text); text-decoration:none;
+      box-shadow: 0 0 10px rgba(0,234,255,.14);
+      transition: transform .08s ease, box-shadow .2s ease; font-size:.95rem;
+    }
+    .icon:hover{ transform:translateY(-1px); box-shadow: 0 0 18px var(--glowC); }
+
+    @media (max-width:600px){
+      .grid{ grid-template-columns:1fr; }
+      .title{ font-size:1.55rem; }
+      .value{ font-size:1.85rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true"></div>
+        <div class="title">Soul Service</div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="signOutBtn">↩ Sign Out</button>
+        <button class="btn btn-primary" id="generateBtn">GENERATE</button>
+      </div>
+    </div>
+
+    <!-- Status -->
+    <div class="bar">
+      <div class="tag" id="engineTag">Engine: Ready</div>
+      <div class="tag" id="coolTag">Cooldown: Off</div>
+      <div class="tag" id="volTag">Volatility: —</div>
+    </div>
+
+    <!-- Signals (Pasindu-style mini boxes) -->
+    <div class="grid" id="signalGrid">
+      <div class="card">
+        <div class="mini">
+          <div class="left">
+            <div class="label">Odd</div>
+            <div class="value" id="odd1">x14.88</div>
+          </div>
+          <div class="right"><div class="chip" id="time1">5:38 PM</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="mini">
+          <div class="left">
+            <div class="label">Odd</div>
+            <div class="value" id="odd2">x24.88</div>
+          </div>
+          <div class="right"><div class="chip" id="time2">5:48 PM</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="mini">
+          <div class="left">
+            <div class="label">Odd</div>
+            <div class="value" id="odd3">x10.00</div>
+          </div>
+          <div class="right"><div class="chip" id="time3">5:53 PM</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="mini">
+          <div class="left">
+            <div class="label">Odd</div>
+            <div class="value" id="odd4">x11.89</div>
+          </div>
+          <div class="right"><div class="chip" id="time4">6:01 PM</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button class="btn btn-primary grow" id="generateMain">GENERATE</button>
+      <button class="btn" id="refreshBtn">Refresh</button>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="tag" id="statusTag">Status: Ready</div>
+      <div class="socials">
+        <a class="icon" href="#" title="Facebook">f</a>
+        <a class="icon" href="#" title="WhatsApp">wa</a>
+        <a class="icon" href="#" title="YouTube">yt</a>
+        <a class="icon" href="#" title="Telegram">tg</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // UI helpers
+    const $ = id => document.getElementById(id);
+
+    // Preset signal set (stable, shaped — replace via backend for real-time)
+    const preset = [
+      { odd: "x14.88", time: "5:38 PM" },
+      { odd: "x24.88", time: "5:48 PM" },
+      { odd: "x10.00", time: "5:53 PM" },
+      { odd: "x11.89", time: "6:01 PM" }
+    ];
+
+    // Optional: multiple pages of presets to cycle (no randomness)
+    const pages = [
+      preset,
+      [
+        { odd: "x9.41", time: "7:03 PM" },
+        { odd: "x16.15", time: "7:08 PM" },
+        { odd: "x19.84", time: "7:12 PM" },
+        { odd: "x20.55", time: "7:19 PM" }
+      ],
+      [
+        { odd: "x9.14", time: "7:11 PM" },
+        { odd: "x13.12", time: "7:16 PM" },
+        { odd: "x16.45", time: "7:20 PM" },
+        { odd: "x19.86", time: "7:27 PM" }
+      ]
+    ];
+    let pageIndex = 0;
+
+    function applySignals(list){
+      for(let i=0;i<4;i++){
+        $("odd"+(i+1)).textContent = list[i].odd;
+        $("time"+(i+1)).textContent = list[i].time;
+      }
+    }
+
+    function generate(){
+      $("engineTag").textContent = "Engine: Generating…";
+      $("statusTag").textContent = "Status: Generating…";
+      $("coolTag").textContent = "Cooldown: On";
+      $("volTag").textContent = "Volatility: Mid";
+
+      // Cycle presets (deterministic). Replace this with backend fetch.
+      pageIndex = (pageIndex + 1) % pages.length;
+      applySignals(pages[pageIndex]);
+
+      setTimeout(()=>{
+        $("engineTag").textContent = "Engine: Ready";
+        $("statusTag").textContent = "Status: Ready";
+        $("coolTag").textContent = "Cooldown: Off";
+        $("volTag").textContent = "Volatility: —";
+      }, 500);
+    }
+
+    function reset(){
+      pageIndex = 0;
+      applySignals(pages[0]);
+      $("engineTag").textContent = "Engine: Ready";
+      $("statusTag").textContent = "Status: Ready";
+      $("coolTag").textContent = "Cooldown: Off";
+      $("volTag").textContent = "Volatility: —";
+    }
+
+    $("generateBtn").addEventListener("click", generate);
+    $("generateMain").addEventListener("click", generate);
+    $("refreshBtn").addEventListener("click", reset);
+    $("signOutBtn").addEventListener("click", ()=> alert("Sign out clicked"));
+  </script>
+</body>
+</html>
